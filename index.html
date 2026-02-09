@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kari 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 360px;
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #ff4d6d;
+            font-size: 20px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 15px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background: #ddd;
+            color: #333;
+            position: absolute;
+        }
+
+        .heart {
+            position: absolute;
+            animation: float 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Pantalla final */
+        .final {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            z-index: 5;
+        }
+
+        .final h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .final p {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card">
+        <h1>Kari 💕</h1>
+        <p>
+            Desde que llegaste a mi vida,<br>
+            todo es más bonito contigo.
+        </p>
+        <p>
+            Me haces sentir en casa<br>
+            y no imagino mis días sin ti.
+        </p>
+
+        <h2>¿Quieres ser mi Valentín? 💘</h2>
+
+        <div class="buttons">
+            <button id="yes" onclick="aceptar()">Sí 💖</button>
+            <button id="no">No 🙄</button>
+        </div>
+    </div>
+
+    <!-- Pantalla final -->
+    <div class="final" id="final">
+        <div>
+            <h1>Sabía que dirías que sí 🥰💖</h1>
+            <p>Te amo mucho gotita ❤️</p>
+        </div>
+    </div>
+
+    <!-- Música: Ojos miel -->
+    <audio id="music" loop>
+        <source src="ojos_miel.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function aceptar() {
+            document.getElementById("card").style.display = "none";
+            document.getElementById("final").style.display = "flex";
+            document.getElementById("music").play();
+        }
+
+        const noBtn = document.getElementById("no");
+
+        noBtn.addEventListener("touchstart", moverBoton);
+        noBtn.addEventListener("mouseover", moverBoton);
+
+        function moverBoton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        // Corazones flotando
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }, 300);
+    </script>
+
+</body>
+</html>
